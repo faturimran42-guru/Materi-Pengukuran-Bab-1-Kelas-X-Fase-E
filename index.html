@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Pengukuran Fisika Fase E</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    aspectRatio: {
+                        '16/9': '16 / 9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .gradient-border {
+            border-image: linear-gradient(to right, #38bdf8, #818cf8) 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 font-sans antialiased">
+
+    <div class="w-full max-w-[1280px] aspect-video min-h-[720px] bg-slate-800 rounded-2xl shadow-2xl border border-slate-700/80 flex flex-col overflow-hidden relative">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <header class="bg-slate-900/90 backdrop-blur border-b border-slate-700/60 px-6 py-3.5 flex items-center justify-between z-20 shrink-0">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-sky-500/20">
+                    <i class="fa-solid fa-atom animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg text-white leading-tight">Pengukuran Dalam Kerja Ilmiah</h1>
+                    <p class="text-xs text-sky-400 font-medium">Fisika SMA Fase E • Oleh: Fatur Rahman Imran, S.Pd.</p>
+                </div>
+            </div>
+
+            <!-- Main Menu Buttons -->
+            <nav class="hidden md:flex items-center space-x-1 bg-slate-800/80 p-1.5 rounded-xl border border-slate-700">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 bg-sky-500 text-white shadow-md">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Beranda</span>
+                </button>
+                <button onclick="switchTab('tujuan')" id="nav-tujuan" class="nav-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-700/60 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-700/60 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Materi Interaktif</span>
+                </button>
+                <button onclick="switchTab('latihan')" id="nav-latihan" class="nav-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-700/60 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-pen-ruler"></i>
+                    <span>Latihan Soal</span>
+                </button>
+                <button onclick="switchTab('evaluasi')" id="nav-evaluasi" class="nav-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-700/60 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-square-check"></i>
+                    <span>Evaluasi</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleAudio()" id="audio-toggle" class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-sky-400 hover:border-sky-500 transition-all" title="Audio Efek">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button onclick="showInfoModal()" class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-sky-400 hover:border-sky-500 transition-all" title="Info Aplikasi">
+                    <i class="fa-solid fa-circle-info"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA CONTAINER (16:9 Scrollable Inner) -->
+        <main class="flex-1 overflow-y-auto p-6 relative bg-slate-900/50">
+
+            <!-- TAB 1: BERANDA -->
+            <section id="view-beranda" class="tab-view min-h-full flex flex-col justify-between">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                            <span>Modul Interaktif Kurikulum Merdeka</span>
+                        </div>
+                        <h1 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+                            Kuasai Pengukuran &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Kerja Ilmiah Presisi</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm lg:text-base leading-relaxed max-w-xl">
+                            Simulasi alat ukur presisi (Jangka Sorong &amp; Mikrometer Sekrup), latihan kontekstual interaktif, dan evaluasi hasil belajar Fisika SMA Kelas X (Fase E).
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchTab('materi')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-sky-500/25 flex items-center space-x-2 transition-all transform hover:-translate-y-0.5">
+                                <span>Mulai Belajar Materi</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="switchTab('latihan')" class="px-6 py-3.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white font-semibold text-sm flex items-center space-x-2 transition-all">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <span>Latihan Soal</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-md bg-gradient-to-b from-slate-800 to-slate-800/80 p-6 rounded-2xl border border-slate-700/80 shadow-2xl relative overflow-hidden group">
+                            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sky-500/10 rounded-full blur-3xl group-hover:bg-sky-500/20 transition-all"></div>
+                            <div class="flex items-center justify-between border-b border-slate-700/80 pb-4 mb-4">
+                                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Identitas Pengembang</span>
+                                <i class="fa-solid fa-id-card text-slate-500"></i>
+                            </div>
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 p-0.5">
+                                    <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-sky-400 font-bold text-xl">
+                                        FR
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-base">Fatur Rahman Imran, S.Pd.</h3>
+                                    <p class="text-xs text-slate-400">Penyusun &amp; Guru Fisika</p>
+                                    <p class="text-xs text-sky-400 mt-0.5">SMA Fase E (Kelas X)</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 pt-2 text-center text-xs">
+                                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-700/50">
+                                    <span class="block text-slate-400">Materi</span>
+                                    <span class="font-bold text-white">4 Sub-Bab</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-700/50">
+                                    <span class="block text-slate-400">Evaluasi</span>
+                                    <span class="font-bold text-emerald-400">5 Soal PG (A-E)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TUJUAN PEMBELAJARAN -->
+            <section id="view-tujuan" class="tab-view hidden space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white flex items-center space-x-3">
+                            <i class="fa-solid fa-bullseye text-sky-400"></i>
+                            <span>Capaian &amp; Tujuan Pembelajaran</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Target kompetensi peserta didik pada Kurikulum Merdeka Fase E</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- CP Box -->
+                    <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/80 space-y-3">
+                        <div class="flex items-center space-x-3 text-sky-400">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            <h3 class="font-bold text-lg text-white">Capaian Pembelajaran (CP)</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Peserta didik mampu menerapkan prinsip-prinsip pengukuran besaran fisis, melakukan pengukuran tunggal maupun berulang, mengolah data hasil pengukuran dengan memperhatikan angka penting dan ketidakpastian, serta menyajikan hasil pengukuran secara sistematis dan objektif.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Utama TP -->
+                    <div class="bg-gradient-to-br from-sky-950/60 to-indigo-950/60 p-6 rounded-2xl border border-sky-500/30 space-y-4 relative overflow-hidden">
+                        <div class="flex items-center space-x-3 text-sky-400">
+                            <i class="fa-solid fa-star text-xl text-amber-400"></i>
+                            <h3 class="font-bold text-lg text-white">Tujuan Pembelajaran Utama</h3>
+                        </div>
+                        <div class="p-4 bg-sky-500/10 rounded-xl border border-sky-500/20">
+                            <p class="text-sky-200 font-semibold text-sm leading-snug">
+                                <span class="bg-sky-500 text-slate-900 px-2 py-0.5 rounded text-xs font-bold mr-1">UTAMA</span>
+                                1. Siswa mampu menentukan hasil pengukuran dari alat ukur jangka sorong dan mikrometer sekrup secara tepat dan teliti.
+                            </p>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                                <span>2. Mengidentifikasi besaran pokok, besaran turunan, dan dimensinya.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                                <span>3. Menerapkan aturan angka penting dan notasi ilmiah dalam perhitungan.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                                <span>4. Menghitung nilai ketidakpastian mutlak (&Delta;x) pada pengukuran tunggal.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: URAIAN MATERI (INTERAKTIF SIMULATOR) -->
+            <section id="view-materi" class="tab-view hidden space-y-6">
+                <!-- Sub Tab Navigation -->
+                <div class="flex border-b border-slate-700/80 space-x-4">
+                    <button onclick="switchMateriSub('materi-jangka')" id="subnav-materi-jangka" class="materi-sub-btn border-b-2 border-sky-400 text-sky-400 font-bold pb-2 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-ruler-horizontal"></i>
+                        <span>Jangka Sorong (Interactive)</span>
+                    </button>
+                    <button onclick="switchMateriSub('materi-mikro')" id="subnav-materi-mikro" class="materi-sub-btn text-slate-400 hover:text-white font-medium pb-2 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>Mikrometer Sekrup (Interactive)</span>
+                    </button>
+                    <button onclick="switchMateriSub('materi-ap')" id="subnav-materi-ap" class="materi-sub-btn text-slate-400 hover:text-white font-medium pb-2 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Angka Penting &amp; Dimensi</span>
+                    </button>
+                </div>
+
+                <!-- SUB 1: JANGKA SORONG INTERAKSI -->
+                <div id="materi-jangka" class="materi-sub-content space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Controls & Explanation -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                                <h3 class="font-bold text-white text-base mb-2 flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                                    <span>Prinsip Jangka Sorong</span>
+                                </h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                    Nilai Skala Terkecil (NST) = <strong>0,01 cm (0,1 mm)</strong>.<br>
+                                    <strong>Rumus:</strong> <span class="text-sky-300 font-mono">Hasil = SU + (SN &times; 0,01 cm)</span>
+                                </p>
+                                <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700 text-xs space-y-1.5 font-mono">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Skala Utama (SU):</span>
+                                        <span id="js-su-text" class="text-sky-400 font-bold">2.3 cm</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Skala Nonius (SN):</span>
+                                        <span id="js-sn-text" class="text-indigo-400 font-bold">7 (0.07 cm)</span>
+                                    </div>
+                                    <div class="flex justify-between border-t border-slate-700 pt-1.5 text-sm">
+                                        <span class="text-slate-200">Hasil Pembacaan:</span>
+                                        <span id="js-result-text" class="text-emerald-400 font-bold">2.37 cm</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Slider -->
+                            <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700 space-y-3">
+                                <label class="text-xs font-semibold text-slate-300 block flex justify-between">
+                                    <span>Simulasi Pergeseran Rahang Ukur:</span>
+                                    <span class="text-sky-400 font-mono" id="slider-val-disp">2.37 cm</span>
+                                </label>
+                                <input type="range" id="js-slider" min="0" max="500" value="237" step="1" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-400" oninput="updateJSVernierSim()">
+                                <p class="text-[11px] text-slate-400 italic">*Geser slider di atas untuk menguji pembacaan skala jangka sorong.</p>
+                            </div>
+                        </div>
+
+                        <!-- Graphic Canvas Diagram -->
+                        <div class="lg:col-span-7 bg-slate-950 p-5 rounded-2xl border border-slate-700/80 flex flex-col items-center justify-center min-h-[260px] relative">
+                            <span class="absolute top-3 left-3 bg-slate-800 text-xs text-sky-400 px-2.5 py-1 rounded-md border border-slate-700">Simulator Jangka Sorong</span>
+                            <canvas id="js-canvas" width="500" height="180" class="w-full max-w-full rounded-lg bg-slate-900 shadow-inner"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB 2: MIKROMETER SEKRUP INTERAKSI -->
+                <div id="materi-mikro" class="materi-sub-content hidden space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                                <h3 class="font-bold text-white text-base mb-2 flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-indigo-400"></span>
+                                    <span>Prinsip Mikrometer Sekrup</span>
+                                </h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                    Nilai Skala Terkecil (NST) = <strong>0,01 mm</strong>.<br>
+                                    <strong>Rumus:</strong> <span class="text-indigo-300 font-mono">Hasil = SU + (SN &times; 0,01 mm)</span>
+                                </p>
+                                <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700 text-xs space-y-1.5 font-mono">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Skala Utama (SU):</span>
+                                        <span id="ms-su-text" class="text-sky-400 font-bold">4.5 mm</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Skala Putar (SN):</span>
+                                        <span id="ms-sn-text" class="text-indigo-400 font-bold">28 (0.28 mm)</span>
+                                    </div>
+                                    <div class="flex justify-between border-t border-slate-700 pt-1.5 text-sm">
+                                        <span class="text-slate-200">Hasil Pembacaan:</span>
+                                        <span id="ms-result-text" class="text-emerald-400 font-bold">4.78 mm</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Slider -->
+                            <div class="bg-slate-800/90 p-4 rounded-xl border border-slate-700 space-y-3">
+                                <label class="text-xs font-semibold text-slate-300 block flex justify-between">
+                                    <span>Simulasi Putaran Selubung:</span>
+                                    <span class="text-indigo-400 font-mono" id="ms-slider-disp">4.78 mm</span>
+                                </label>
+                                <input type="range" id="ms-slider" min="0" max="1000" value="478" step="1" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-400" oninput="updateMSSimulator()">
+                                <p class="text-[11px] text-slate-400 italic">*Geser slider di atas untuk memutar selubung mikrometer sekrup.</p>
+                            </div>
+                        </div>
+
+                        <!-- Graphic Canvas Diagram -->
+                        <div class="lg:col-span-7 bg-slate-950 p-5 rounded-2xl border border-slate-700/80 flex flex-col items-center justify-center min-h-[260px] relative">
+                            <span class="absolute top-3 left-3 bg-slate-800 text-xs text-indigo-400 px-2.5 py-1 rounded-md border border-slate-700">Simulator Mikrometer Sekrup</span>
+                            <canvas id="ms-canvas" width="500" height="180" class="w-full max-w-full rounded-lg bg-slate-900 shadow-inner"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB 3: ANGKA PENTING & DIMENSI -->
+                <div id="materi-ap" class="materi-sub-content hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
+                            <h3 class="font-bold text-white text-base text-sky-400">Aturan Angka Penting (AP)</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+                                <li>Semua angka bukan nol adalah AP (misal: 12,45 &rarr; 4 AP).</li>
+                                <li>Angka nol di antara angka bukan nol adalah AP (misal: 205 &rarr; 3 AP).</li>
+                                <li>Angka nol di sebelah kiri angka bukan nol pertama BUKAN AP (0,0045 &rarr; 2 AP).</li>
+                                <li><strong>Perkalian/Pembagian:</strong> Hasil memiliki AP sebanyak AP tersedikit dari komponennya.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
+                            <h3 class="font-bold text-white text-base text-indigo-400">Ketidakpastian &amp; Dimensi</h3>
+                            <div class="text-xs text-slate-300 space-y-2">
+                                <p><strong>Ketidakpastian Mutlak Pengukuran Tunggal:</strong></p>
+                                <div class="p-2 bg-slate-900 rounded font-mono text-center text-sky-300">
+                                    &Delta;x = &frac12; &times; NST Alat Ukur
+                                </div>
+                                <p class="pt-2"><strong>Tabel Dimensi Besaran Pokok Utama:</strong></p>
+                                <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
+                                    <div class="bg-slate-900 p-1.5 rounded">Panjang &rarr; [L]</div>
+                                    <div class="bg-slate-900 p-1.5 rounded">Massa &rarr; [M]</div>
+                                    <div class="bg-slate-900 p-1.5 rounded">Waktu &rarr; [T]</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: LATIHAN SOAL INTERAKTIF (5 TIPE BERAGAM) -->
+            <section id="view-latihan" class="tab-view hidden space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Latihan Pembentukan Konsep (5 Tipe Soal Beragam)</h2>
+                        <p class="text-xs text-slate-400">Kerjakan soal latihan interaktif untuk menguji pemahaman konsep secara langsung.</p>
+                    </div>
+                    <span id="latihan-progress-tag" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-sky-400">Soal 1 dari 5</span>
+                </div>
+
+                <!-- Latihan Container -->
+                <div class="bg-slate-800/90 p-6 rounded-2xl border border-slate-700 space-y-6 min-h-[360px] flex flex-col justify-between">
+                    
+                    <!-- LATIHAN SOAL 1: SIMULATOR ISIAN -->
+                    <div id="lat-card-1" class="lat-card space-y-4">
+                        <div class="inline-block px-2.5 py-1 bg-sky-500/20 text-sky-300 text-xs rounded-md font-semibold">Tipe 1: Pembacaan Simulator Jangka Sorong</div>
+                        <p class="text-sm text-slate-200">Perhatikan diagram jangka sorong di bawah ini. Tentukan hasil pengukurannya dalam satuan cm!</p>
+                        
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-700 flex justify-center">
+                            <canvas id="lat-js-canvas" width="460" height="140" class="max-w-full bg-slate-900 rounded"></canvas>
+                        </div>
+
+                        <div class="flex items-center space-x-3 pt-2">
+                            <input type="number" id="lat1-input" step="0.01" placeholder="Contoh: 3.17" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-sky-500 w-48">
+                            <span class="text-sm font-bold text-slate-300">cm</span>
+                            <button onclick="checkLat1()" class="px-5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold text-xs rounded-xl transition-all">Cek Jawaban</button>
+                        </div>
+                        <div id="lat1-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- LATIHAN SOAL 2: PILIHAN GANDA VISUAL -->
+                    <div id="lat-card-2" class="lat-card hidden space-y-4">
+                        <div class="inline-block px-2.5 py-1 bg-indigo-500/20 text-indigo-300 text-xs rounded-md font-semibold">Tipe 2: Pilihan Visual Mikrometer Sekrup</div>
+                        <p class="text-sm text-slate-200">Skala utama mikrometer sekrup menunjukkan <strong>3,5 mm</strong> dan skala putar yang berimpit tegak lurus angka <strong>24</strong>. Berapakah hasil pengukuran tebal pelat tersebut?</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button onclick="checkLat2('A', false)" class="lat2-opt bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-semibold">A. 3,24 mm</button>
+                            <button onclick="checkLat2('B', true)" class="lat2-opt bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-semibold">B. 3,74 mm</button>
+                            <button onclick="checkLat2('C', false)" class="lat2-opt bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-semibold">C. 3,524 mm</button>
+                            <button onclick="checkLat2('D', false)" class="lat2-opt bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-semibold">D. 5,74 mm</button>
+                        </div>
+                        <div id="lat2-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- LATIHAN SOAL 3: KLASIFIKASI ANGKA PENTING -->
+                    <div id="lat-card-3" class="lat-card hidden space-y-4">
+                        <div class="inline-block px-2.5 py-1 bg-amber-500/20 text-amber-300 text-xs rounded-md font-semibold">Tipe 3: Identifikasi Jumlah Angka Penting</div>
+                        <p class="text-sm text-slate-200">Berapa jumlah Angka Penting (AP) pada hasil pengukuran berikut: <span class="text-amber-400 font-bold font-mono text-base">0,004050 kg</span>?</p>
+                        
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="checkLat3(3, false)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold">3 AP</button>
+                            <button onclick="checkLat3(4, true)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold">4 AP</button>
+                            <button onclick="checkLat3(6, false)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold">6 AP</button>
+                            <button onclick="checkLat3(7, false)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold">7 AP</button>
+                        </div>
+                        <div id="lat3-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- LATIHAN SOAL 4: HITUNGAN KETIDAKPASTIAN -->
+                    <div id="lat-card-4" class="lat-card hidden space-y-4">
+                        <div class="inline-block px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-md font-semibold">Tipe 4: Isian Singkat Ketidakpastian Mutlak</div>
+                        <p class="text-sm text-slate-200">Berapakah nilai ketidakpastian mutlak (&Delta;x) untuk pengukuran tunggal menggunakan jangka sorong yang memiliki NST = 0,1 mm?</p>
+
+                        <div class="flex items-center space-x-3 pt-2">
+                            <input type="number" id="lat4-input" step="0.01" placeholder="Contoh: 0.05" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 w-48">
+                            <span class="text-sm font-bold text-slate-300">mm</span>
+                            <button onclick="checkLat4()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold text-xs rounded-xl transition-all">Cek Jawaban</button>
+                        </div>
+                        <div id="lat4-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- LATIHAN SOAL 5: MENJODOHKAN DIMENSI -->
+                    <div id="lat-card-5" class="lat-card hidden space-y-4">
+                        <div class="inline-block px-2.5 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-md font-semibold">Tipe 5: Analisis Dimensi Besaran</div>
+                        <p class="text-sm text-slate-200">Manakah pasangan besaran turunan dan dimensi yang <strong>tepat</strong>?</p>
+                        
+                        <div class="space-y-2 pt-1">
+                            <button onclick="checkLat5(1, false)" class="w-full bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-mono">Gaya (F) &rarr; [M][L]<sup>2</sup>[T]<sup>-2</sup></button>
+                            <button onclick="checkLat5(2, true)" class="w-full bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-mono">Usaha / Energi &rarr; [M][L]<sup>2</sup>[T]<sup>-2</sup></button>
+                            <button onclick="checkLat5(3, false)" class="w-full bg-slate-900 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 text-left text-xs font-mono">Kecepatan (v) &rarr; [M][L][T]<sup>-1</sup></button>
+                        </div>
+                        <div id="lat5-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- Navigation Footer for Practice -->
+                    <div class="flex items-center justify-between border-t border-slate-700/80 pt-4 mt-auto">
+                        <button onclick="prevLatihan()" id="btn-lat-prev" class="px-4 py-2 bg-slate-900 border border-slate-700 text-slate-400 rounded-xl text-xs font-semibold disabled:opacity-40" disabled>
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="nextLatihan()" id="btn-lat-next" class="px-4 py-2 bg-sky-500 hover:bg-sky-400 text-slate-900 rounded-xl text-xs font-bold transition-all">
+                            Berikutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: EVALUASI KUIS (5 SOAL PG 5 OPSI A-E) -->
+            <section id="view-evaluasi" class="tab-view hidden space-y-6">
+                <!-- Evaluation Start Screen -->
+                <div id="eval-start-screen" class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-center space-y-5 max-w-xl mx-auto my-auto">
+                    <div class="w-16 h-16 bg-sky-500/20 text-sky-400 rounded-2xl flex items-center justify-center text-2xl mx-auto border border-sky-500/30">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Evaluasi Formatif Pengukuran</h2>
+                        <p class="text-xs text-slate-400 mt-1">Sistem Evaluasi Pilihan Ganda (5 Soal, Opsi A - E)</p>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 text-left text-xs space-y-2 text-slate-300">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-400"></i><span><strong>Jumlah Soal:</strong> 5 Soal Pilihan Ganda (A, B, C, D, E)</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-400"></i><span><strong>Ketentuan:</strong> 1 Jawaban Benar per Soal (Bobot per soal = 20)</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-400"></i><span><strong>Fitur:</strong> Pembahasan lengkap otomatis tersedia setelah selesai</span></div>
+                    </div>
+
+                    <button onclick="startEvaluasi()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-sky-500/20 transition-all">
+                        Mulai Tes Evaluasi
+                    </button>
+                </div>
+
+                <!-- Quiz Screen Active -->
+                <div id="eval-quiz-screen" class="hidden bg-slate-800/90 p-6 rounded-2xl border border-slate-700 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <span id="eval-num-badge" class="px-3 py-1 bg-sky-500 text-slate-900 text-xs font-bold rounded-lg">Soal 1 / 5</span>
+                            <span class="text-xs text-slate-400">Pilih salah satu jawaban yang benar</span>
+                        </div>
+                        <div class="text-xs font-mono text-sky-400 flex items-center space-x-1">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="quiz-timer">05:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="space-y-4">
+                        <h3 id="eval-question-text" class="text-sm sm:text-base font-semibold text-white leading-relaxed"></h3>
+                        
+                        <!-- Options Container A-E -->
+                        <div id="eval-options-container" class="space-y-2">
+                            <!-- JS Generated Options -->
+                        </div>
+                    </div>
+
+                    <!-- Nav Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-700">
+                        <button onclick="prevEvalQ()" id="btn-eval-prev" class="px-4 py-2 bg-slate-900 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold disabled:opacity-40" disabled>
+                            Sebelumnya
+                        </button>
+                        <button onclick="nextEvalQ()" id="btn-eval-next" class="px-5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold text-xs rounded-xl transition-all">
+                            Selanjutnya
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="eval-result-screen" class="hidden bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-6">
+                    <div class="text-center space-y-2">
+                        <h2 class="text-2xl font-bold text-white">Hasil Evaluasi Belajar</h2>
+                        <p class="text-xs text-slate-400">Hasil penilaian formatif materi Pengukuran Fisika Fase E</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <span class="text-xs text-slate-400 block">Skor Akhir</span>
+                            <span id="res-score" class="text-3xl font-extrabold text-sky-400">0</span>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <span class="text-xs text-slate-400 block">Jawaban Benar</span>
+                            <span id="res-correct" class="text-3xl font-extrabold text-emerald-400">0 / 5</span>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <span class="text-xs text-slate-400 block">Kualifikasi</span>
+                            <span id="res-status" class="text-base font-bold text-amber-400 mt-2 block">Perlu Remidial</span>
+                        </div>
+                    </div>
+
+                    <!-- Review Soal & Kunci -->
+                    <div class="space-y-3 pt-2">
+                        <h3 class="font-bold text-white text-sm">Pembahasan &amp; Kunci Jawaban:</h3>
+                        <div id="eval-review-list" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                            <!-- JS Generated Review Items -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center pt-2">
+                        <button onclick="resetEvaluasi()" class="px-6 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-xl transition-all flex items-center space-x-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Ulangi Evaluasi</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER BAR -->
+        <footer class="bg-slate-900 border-t border-slate-800 px-6 py-2.5 flex items-center justify-between text-xs text-slate-400 shrink-0">
+            <div>
+                <span>&copy; 2026 Media Pembelajaran Fisika SMA</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span>Penyusun: <strong class="text-sky-400">Fatur Rahman Imran, S.Pd.</strong></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL INFO -->
+    <div id="info-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 max-w-md w-full space-y-4 text-slate-200">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                <h3 class="font-bold text-white text-base">Tentang Media Pembelajaran</h3>
+                <button onclick="hideInfoModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs leading-relaxed">
+                Media Pembelajaran Interaktif ini dirancang khusus untuk memenuhi kebutuhan modul ajar Fisika SMA Fase E (Kelas X) Kurikulum Merdeka pada topik <strong>Pengukuran Dalam Kerja Ilmiah</strong>.
+            </p>
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-700 text-xs space-y-1">
+                <p><strong>Penyusun:</strong> Fatur Rahman Imran, S.Pd.</p>
+                <p><strong>Target:</strong> SMA Fase E (Kelas X)</p>
+                <p><strong>Format:</strong> Mockup Interactive Media Widescreen (16:9)</p>
+            </div>
+            <button onclick="hideInfoModal()" class="w-full py-2 bg-sky-500 text-slate-900 font-bold text-xs rounded-xl">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // GLOBAL STATE
+        let soundEnabled = true;
+        let currentTab = 'beranda';
+        
+        // Tab Navigation
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-300');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if(activeNav) {
+                activeNav.classList.add('bg-sky-500', 'text-white', 'shadow-md');
+                activeNav.classList.remove('text-slate-300');
+            }
+
+            if(tabId === 'materi') {
+                updateJSVernierSim();
+                updateMSSimulator();
+            } else if(tabId === 'latihan') {
+                renderLatCanvas();
+            }
+        }
+
+        function switchMateriSub(subId) {
+            document.querySelectorAll('.materi-sub-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.materi-sub-btn').forEach(btn => {
+                btn.classList.remove('border-b-2', 'border-sky-400', 'text-sky-400', 'font-bold');
+                btn.classList.add('text-slate-400');
+            });
+
+            document.getElementById(subId).classList.remove('hidden');
+            const activeBtn = document.getElementById(`subnav-${subId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('border-b-2', 'border-sky-400', 'text-sky-400', 'font-bold');
+                activeBtn.classList.remove('text-slate-400');
+            }
+
+            if(subId === 'materi-jangka') updateJSVernierSim();
+            if(subId === 'materi-mikro') updateMSSimulator();
+        }
+
+        // ==========================================
+        // 1. JANGKA SORONG INTERACTIVE CANVAS SIM
+        // ==========================================
+        function updateJSVernierSim() {
+            const slider = document.getElementById('js-slider');
+            const val = parseFloat(slider.value) / 100; // cm
+            
+            const su = Math.floor(val * 10) / 10;
+            const sn = Math.round((val - su) * 100);
+
+            document.getElementById('slider-val-disp').innerText = val.toFixed(2) + ' cm';
+            document.getElementById('js-su-text').innerText = su.toFixed(1) + ' cm';
+            document.getElementById('js-sn-text').innerText = `${sn} (${(sn*0.01).toFixed(2)} cm)`;
+            document.getElementById('js-result-text').innerText = val.toFixed(2) + ' cm';
+
+            drawJangkaSorongCanvas('js-canvas', val);
+        }
+
+        function drawJangkaSorongCanvas(canvasId, valCm) {
+            const canvas = document.getElementById(canvasId);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Scale factor
+            const startX = 40;
+            const pcm = 60; // 1 cm = 60px
+
+            // Main Scale Bar
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(startX - 20, 30, 440, 50);
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(startX - 20, 30, 440, 50);
+
+            // Main Scale Ticks (cm & mm)
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px sans-serif';
+            for (let i = 0; i <= 6; i++) {
+                let x = startX + i * pcm;
+                ctx.beginPath();
+                ctx.moveTo(x, 30);
+                ctx.lineTo(x, 50);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.stroke();
+                ctx.fillText(i + ' cm', x - 8, 24);
+
+                // Sub ticks (mm)
+                for (let j = 1; j < 10; j++) {
+                    let subX = x + (j * pcm / 10);
+                    ctx.beginPath();
+                    ctx.moveTo(subX, 30);
+                    ctx.lineTo(subX, j === 5 ? 44 : 38);
+                    ctx.strokeStyle = '#64748b';
+                    ctx.stroke();
+                }
+            }
+
+            // Vernier / Nonius Scale Slider Bar
+            const noniusShiftX = startX + (valCm * pcm);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(noniusShiftX - 10, 80, 180, 55);
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(noniusShiftX - 10, 80, 180, 55);
+
+            // Nonius Ticks (10 divisions = 0.9 cm)
+            const noniusWidth = 0.9 * pcm;
+            ctx.fillStyle = '#818cf8';
+            for (let k = 0; k <= 10; k++) {
+                let nx = noniusShiftX + (k * noniusWidth / 10);
+                ctx.beginPath();
+                ctx.moveTo(nx, 80);
+                ctx.lineTo(nx, k % 5 === 0 ? 98 : 92);
+                ctx.strokeStyle = '#818cf8';
+                ctx.stroke();
+                if (k % 5 === 0) {
+                    ctx.fillText(k, nx - 3, 110);
+                }
+            }
+        }
+
+        // ==========================================
+        // 2. MIKROMETER SEKRUP SIMULATOR
+        // ==========================================
+        function updateMSSimulator() {
+            const slider = document.getElementById('ms-slider');
+            const val = parseFloat(slider.value) / 100; // mm
+
+            const su = Math.floor(val * 2) / 2; // increments of 0.5 mm
+            const sn = Math.round((val - su) * 100);
+
+            document.getElementById('ms-slider-disp').innerText = val.toFixed(2) + ' mm';
+            document.getElementById('ms-su-text').innerText = su.toFixed(1) + ' mm';
+            document.getElementById('ms-sn-text').innerText = `${sn} (${(sn*0.01).toFixed(2)} mm)`;
+            document.getElementById('ms-result-text').innerText = val.toFixed(2) + ' mm';
+
+            drawMikrometerCanvas('ms-canvas', val);
+        }
+
+        function drawMikrometerCanvas(canvasId, valMm) {
+            const canvas = document.getElementById(canvasId);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Main Sleeve (Skala Utama)
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(50, 60, 220, 60);
+            ctx.strokeStyle = '#475569';
+            ctx.strokeRect(50, 60, 220, 60);
+
+            // Datum line
+            ctx.beginPath();
+            ctx.moveTo(50, 90);
+            ctx.lineTo(270, 90);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Main scale ticks (1mm top, 0.5mm bottom)
+            const pmm = 20; // 1 mm = 20px
+            for(let i = 0; i <= 10; i++) {
+                let x = 60 + i * pmm;
+                // Upper tick (integer mm)
+                ctx.beginPath();
+                ctx.moveTo(x, 60);
+                ctx.lineTo(x, 75);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.stroke();
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px sans-serif';
+                ctx.fillText(i, x - 3, 55);
+
+                // Lower tick (0.5 mm)
+                if(i < 10) {
+                    let hx = x + pmm / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(hx, 90);
+                    ctx.lineTo(hx, 105);
+                    ctx.stroke();
+                }
+            }
+
+            // Thimble (Skala Putar)
+            const thimbleX = 60 + (valMm * pmm);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(thimbleX, 40, 100, 100);
+            ctx.strokeStyle = '#818cf8';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(thimbleX, 40, 100, 100);
+
+            // Thimble ticks around datum line
+            const sn = Math.round((valMm % 0.5) * 100);
+            for(let offset = -15; offset <= 15; offset++) {
+                let tickNum = (sn + offset + 50) % 50;
+                let y = 90 - (offset * 4);
+                if(y >= 45 && y <= 135) {
+                    ctx.beginPath();
+                    ctx.moveTo(thimbleX, y);
+                    ctx.lineTo(thimbleX + 15, y);
+                    ctx.strokeStyle = offset === 0 ? '#4ade80' : '#818cf8';
+                    ctx.stroke();
+
+                    if(tickNum % 5 === 0) {
+                        ctx.fillStyle = offset === 0 ? '#4ade80' : '#c7d2fe';
+                        ctx.font = '9px sans-serif';
+                        ctx.fillText(tickNum, thimbleX + 20, y + 3);
+                    }
+                }
+            }
+        }
+
+        // ==========================================
+        // 3. LATIHAN SOAL INTERAKTIF (5 TIPE)
+        // ==========================================
+        let currentLat = 1;
+        
+        function renderLatCanvas() {
+            drawJangkaSorongCanvas('lat-js-canvas', 3.17);
+        }
+
+        function nextLatihan() {
+            if(currentLat < 5) {
+                document.getElementById(`lat-card-${currentLat}`).classList.add('hidden');
+                currentLat++;
+                document.getElementById(`lat-card-${currentLat}`).classList.remove('hidden');
+                updateLatNav();
+            }
+        }
+
+        function prevLatihan() {
+            if(currentLat > 1) {
+                document.getElementById(`lat-card-${currentLat}`).classList.add('hidden');
+                currentLat--;
+                document.getElementById(`lat-card-${currentLat}`).classList.remove('hidden');
+                updateLatNav();
+            }
+        }
+
+        function updateLatNav() {
+            document.getElementById('latihan-progress-tag').innerText = `Soal ${currentLat} dari 5`;
+            document.getElementById('btn-lat-prev').disabled = currentLat === 1;
+            document.getElementById('btn-lat-next').disabled = currentLat === 5;
+        }
+
+        function checkLat1() {
+            const input = parseFloat(document.getElementById('lat1-input').value);
+            const fb = document.getElementById('lat1-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+            
+            if(input === 3.17) {
+                fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Tepat Sekali!</strong> SU = 3,1 cm, SN = 7 (0,07 cm). Hasil = 3,17 cm.';
+            } else {
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Belum Tepat.</strong> Petunjuk: Lihat garis skala utama sebelum angka 0 nonius (3,1 cm) lalu tambahkan nonius berimpit (7 &times; 0,01).';
+            }
+        }
+
+        function checkLat2(opt, isCorrect) {
+            const fb = document.getElementById('lat2-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+
+            if(isCorrect) {
+                fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> SU = 3,5 mm, SN = 24 &times; 0,01 = 0,24 mm. Hasil = 3,74 mm.';
+            } else {
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang Tepat.</strong> Tambahkan SU (3,5 mm) dengan SN (24 &times; 0,01 mm = 0,24 mm).';
+            }
+        }
+
+        function checkLat3(val, isCorrect) {
+            const fb = document.getElementById('lat3-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+
+            if(isCorrect) {
+                fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Tepat!</strong> Angka 0 di sebelah kiri bukan AP. AP-nya adalah angka 4, 0, 5, 0 (4 AP).';
+            } else {
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang Tepat.</strong> Ingat aturan: angka 0 di paling depan sebelum angka bukan nol pertama tidak dihitung sebagai AP.';
+            }
+        }
+
+        function checkLat4() {
+            const val = parseFloat(document.getElementById('lat4-input').value);
+            const fb = document.getElementById('lat4-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+
+            if(val === 0.05) {
+                fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> &Delta;x = &frac12; &times; NST = &frac12; &times; 0,1 mm = 0,05 mm.';
+            } else {
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Salah.</strong> Ketidakpastian mutlak pengukuran tunggal adalah setengah dari NST (&frac12; &times; 0,1 mm).';
+            }
+        }
+
+        function checkLat5(idx, isCorrect) {
+            const fb = document.getElementById('lat5-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+
+            if(isCorrect) {
+                fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Hebat!</strong> Usaha (W = F &times; s) memiliki dimensi [M][L]<sup>2</sup>[T]<sup>-2</sup>.';
+            } else {
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Belum Benar.</strong> Silakan tinjau kembali rumus turunan dan satuan SI besaran tersebut.';
+            }
+        }
+
+        // ==========================================
+        // 4. EVALUASI KUIS (5 SOAL PG 5 OPSI A-E)
+        // ==========================================
+        const evalQuestions = [
+            {
+                q: "1. Seorang siswa mengukur diameter kelereng dengan jangka sorong. Skala utama menunjukkan 2,4 cm dan skala nonius garis ke-6 berimpit tepat dengan skala utama. Hasil pengukuran diameter kelereng tersebut adalah...",
+                opts: ["A. 2,40 cm", "B. 2,43 cm", "C. 2,46 cm", "D. 2,60 cm", "E. 3,00 cm"],
+                ans: 2, // C
+                reason: "SU = 2,4 cm; SN = 6 x 0,01 cm = 0,06 cm. Hasil = 2,4 + 0,06 = 2,46 cm."
+            },
+            {
+                q: "2. Hasil pengukuran tebal kawat tipis dengan mikrometer sekrup menunjukkan skala utama 4,5 mm dan skala putar menunjuk angka 32. Tebal kawat tersebut adalah...",
+                opts: ["A. 4,32 mm", "B. 4,50 mm", "C. 4,82 mm", "D. 5,32 mm", "E. 7,70 mm"],
+                ans: 2, // C
+                reason: "SU = 4,5 mm; SN = 32 x 0,01 mm = 0,32 mm. Hasil = 4,5 + 0,32 = 4,82 mm."
+            },
+            {
+                q: "3. Menurut aturan penulisan angka penting, hasil perkalian antara 12,25 cm (4 AP) dengan 2,0 cm (2 AP) adalah...",
+                opts: ["A. 24,500 cm²", "B. 24,50 cm²", "C. 24,5 cm²", "D. 25 cm²", "E. 20 cm²"],
+                ans: 3, // D (24.5 rounded to 2 AP = 25 cm²)
+                reason: "Perkalian AP mengikuti AP tersedikit yaitu 2 AP. 12,25 x 2,0 = 24,5 dibulatkan menjadi 25 cm² (2 AP)."
+            },
+            {
+                q: "4. Nilai ketidakpastian mutlak (&Delta;x) pada pengukuran tunggal tebal buku menggunakan mikrometer sekrup (NST = 0,01 mm) adalah...",
+                opts: ["A. 0,01 mm", "B. 0,005 mm", "C. 0,05 mm", "D. 0,1 mm", "E. 0,001 mm"],
+                ans: 1, // B
+                reason: "Ketidakpastian mutlak = 1/2 x NST = 1/2 x 0,01 mm = 0,005 mm."
+            },
+            {
+                q: "5. Besaran Gaya didefinisikan sebagai perkalian massa dengan percepatan (F = m &middot; a). Dimensi dari besaran Gaya yang tepat adalah...",
+                opts: ["A. [M][L][T]⁻¹", "B. [M][L][T]⁻²", "C. [M][L]²[T]⁻²", "D. [M][L]⁻¹[T]⁻²", "E. [M][T]⁻²"],
+                ans: 1, // B
+                reason: "Satuan Gaya = kg m/s² -> Dimensi = [M][L][T]⁻²."
+            }
+        ];
+
+        let evalCurrentIndex = 0;
+        let userAnswers = [-1, -1, -1, -1, -1];
+        let quizTimerInterval;
+
+        function startEvaluasi() {
+            document.getElementById('eval-start-screen').classList.add('hidden');
+            document.getElementById('eval-quiz-screen').classList.remove('hidden');
+            evalCurrentIndex = 0;
+            userAnswers = [-1, -1, -1, -1, -1];
+            renderEvalQuestion();
+            startTimer(300); // 5 minutes
+        }
+
+        function renderEvalQuestion() {
+            const q = evalQuestions[evalCurrentIndex];
+            document.getElementById('eval-num-badge').innerText = `Soal ${evalCurrentIndex + 1} / 5`;
+            document.getElementById('eval-question-text').innerText = q.q;
+
+            const container = document.getElementById('eval-options-container');
+            container.innerHTML = '';
+
+            q.opts.forEach((opt, idx) => {
+                const isSelected = userAnswers[evalCurrentIndex] === idx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3.5 rounded-xl border text-xs font-semibold transition-all ${
+                    isSelected 
+                    ? 'bg-sky-500/20 border-sky-400 text-sky-200' 
+                    : 'bg-slate-900/80 border-slate-700/80 text-slate-300 hover:bg-slate-700/60 hover:text-white'
+                }`;
+                btn.onclick = () => selectEvalOption(idx);
+                btn.innerText = opt;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('btn-eval-prev').disabled = evalCurrentIndex === 0;
+            document.getElementById('btn-eval-next').innerText = evalCurrentIndex === 4 ? 'Selesai & Kirim' : 'Selanjutnya';
+        }
+
+        function selectEvalOption(optIdx) {
+            userAnswers[evalCurrentIndex] = optIdx;
+            renderEvalQuestion();
+        }
+
+        function nextEvalQ() {
+            if(evalCurrentIndex < 4) {
+                evalCurrentIndex++;
+                renderEvalQuestion();
+            } else {
+                finishEvaluasi();
+            }
+        }
+
+        function prevEvalQ() {
+            if(evalCurrentIndex > 0) {
+                evalCurrentIndex--;
+                renderEvalQuestion();
+            }
+        }
+
+        function startTimer(seconds) {
+            clearInterval(quizTimerInterval);
+            let time = seconds;
+            quizTimerInterval = setInterval(() => {
+                let m = Math.floor(time / 60);
+                let s = time % 60;
+                document.getElementById('quiz-timer').innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+                if(time <= 0) {
+                    clearInterval(quizTimerInterval);
+                    finishEvaluasi();
+                }
+                time--;
+            }, 1000);
+        }
+
+        function finishEvaluasi() {
+            clearInterval(quizTimerInterval);
+            document.getElementById('eval-quiz-screen').classList.add('hidden');
+            document.getElementById('eval-result-screen').classList.remove('hidden');
+
+            let score = 0;
+            let correctCount = 0;
+            const reviewContainer = document.getElementById('eval-review-list');
+            reviewContainer.innerHTML = '';
+
+            evalQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.ans;
+                if(isCorrect) {
+                    score += 20;
+                    correctCount++;
+                }
+
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-xl border text-xs space-y-1 ${isCorrect ? 'bg-emerald-950/40 border-emerald-500/30' : 'bg-rose-950/40 border-rose-500/30'}`;
+                item.innerHTML = `
+                    <div class="flex justify-between font-bold">
+                        <span class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                            Soal ${idx+1}: ${isCorrect ? 'BENAR (+20)' : 'SALAH / TIDAK DIISI'}
+                        </span>
+                        <span class="text-slate-400">Kunci: ${q.opts[q.ans].charAt(0)}</span>
+                    </div>
+                    <p class="text-slate-300">${q.q}</p>
+                    <p class="text-slate-400 text-[11px] pt-1"><strong>Pembahasan:</strong> ${q.reason}</p>
+                `;
+                reviewContainer.appendChild(item);
+            });
+
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-correct').innerText = `${correctCount} / 5`;
+            
+            const statusEl = document.getElementById('res-status');
+            if(score >= 80) {
+                statusEl.className = 'text-base font-bold text-emerald-400 mt-2 block';
+                statusEl.innerText = 'Sangat Baik (Tuntas)';
+            } else if(score >= 60) {
+                statusEl.className = 'text-base font-bold text-sky-400 mt-2 block';
+                statusEl.innerText = 'Cukup Baik (Tuntas)';
+            } else {
+                statusEl.className = 'text-base font-bold text-rose-400 mt-2 block';
+                statusEl.innerText = 'Perlu Remedial';
+            }
+        }
+
+        function resetEvaluasi() {
+            document.getElementById('eval-result-screen').classList.add('hidden');
+            document.getElementById('eval-start-screen').classList.remove('hidden');
+        }
+
+        // Modals & Misc
+        function showInfoModal() {
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function hideInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('audio-toggle');
+            btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+        }
+
+        // Window Load Initialization
+        window.onload = function() {
+            updateJSVernierSim();
+            updateMSSimulator();
+        };
+    </script>
+</body>
+</html>
